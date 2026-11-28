@@ -1,631 +1,74 @@
 <!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Chem 1X — Practice Problems</title>
-<style>
-* { box-sizing: border-box; }
-body {
-  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-  line-height: 1.6;
-  color: #333;
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-  margin: 0;
-  padding: 20px;
-}
-.container {
-  max-width: 920px;
-  margin: 0 auto;
-  background: white;
-  border-radius: 12px;
-  box-shadow: 0 10px 40px rgba(0,0,0,0.3);
-  overflow: hidden;
-}
-header {
-  background: linear-gradient(135deg, #1a237e, #283593);
-  color: white;
-  padding: 40px 30px;
-  text-align: center;
-}
-header h1 {
-  margin: 0 0 10px 0;
-  font-size: 2.2em;
-}
-header p {
-  margin: 10px 0 0 0;
-  font-size: 1.1em;
-  opacity: 0.95;
-}
-nav {
-  background: #f8f9fa;
-  padding: 20px 30px;
-  border-bottom: 2px solid #dee2e6;
-}
-nav h2 {
-  margin: 0 0 15px 0;
-  color: #1a237e;
-  font-size: 1.3em;
-}
-nav ol {
-  columns: 2;
-  column-gap: 20px;
-  margin: 0;
-  padding-left: 20px;
-}
-nav li {
-  margin-bottom: 8px;
-  break-inside: avoid;
-}
-nav a {
-  color: #1565c0;
-  text-decoration: none;
-  font-weight: 500;
-}
-nav a:hover {
-  text-decoration: underline;
-}
-.controls {
-  background: #fff3cd;
-  border: 2px solid #ffc107;
-  padding: 15px 30px;
-  text-align: center;
-}
-.controls button {
-  background: #1565c0;
-  color: white;
-  border: none;
-  padding: 10px 20px;
-  margin: 0 5px;
-  border-radius: 20px;
-  font-weight: bold;
-  cursor: pointer;
-  font-size: 0.95em;
-}
-.controls button:hover {
-  background: #0d47a1;
-}
-main {
-  padding: 30px;
-}
-section {
-  margin-bottom: 50px;
-}
-section h2 {
-  color: #1a237e;
-  font-size: 1.8em;
-  margin-bottom: 20px;
-  padding-bottom: 10px;
-  border-bottom: 3px solid #1565c0;
-}
-.problem {
-  background: #f8f9fa;
-  border-left: 4px solid #1565c0;
-  padding: 20px;
-  margin-bottom: 20px;
-  border-radius: 0 8px 8px 0;
-}
-.problem h3 {
-  margin: 0 0 10px 0;
-  color: #283593;
-  font-size: 1.2em;
-}
-.formula {
-  background: #e3f2fd;
-  padding: 8px 12px;
-  border-radius: 4px;
-  font-family: 'Courier New', monospace;
-  font-weight: bold;
-  display: inline-block;
-  margin: 8px 0;
-}
-details {
-  background: #fffbea;
-  border: 1px solid #ffc107;
-  border-radius: 8px;
-  padding: 10px 15px;
-  margin: 10px 0;
-}
-details.answer {
-  background: #f0fff4;
-  border-color: #28a745;
-}
-details[open] {
-  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
-}
-summary {
-  font-weight: bold;
-  cursor: pointer;
-  user-select: none;
-  padding: 5px 0;
-}
-summary:hover {
-  color: #1565c0;
-}
-.note {
-  background: #e8eaf6;
-  border-left: 4px solid #5c6bc0;
-  padding: 15px;
-  margin: 15px 0;
-  border-radius: 0 6px 6px 0;
-}
-footer {
-  background: #1a237e;
-  color: white;
-  text-align: center;
-  padding: 20px;
-  font-size: 0.9em;
-}
-@media (max-width: 768px) {
-  nav ol { columns: 1; }
-  body { padding: 10px; }
-  header { padding: 25px 20px; }
-  main { padding: 20px; }
-}
-</style>
-</head>
-<body>
-<div class="container">
-<header>
-  <h1>⚗️ Chem 1X — Practice Problems</h1>
-  <p>41 problems covering Midterm 1 and Midterm 2 material · Based on real student questions</p>
-  <p style="font-size:0.95em;margin-top:12px;">Practice these before your exam to master the tricky concepts!</p>
-</header>
-
-<nav>
-  <h2>📋 Table of Contents</h2>
-  <ol>
-    <li><a href="#heisenberg">Heisenberg Uncertainty Principle</a></li>
-    <li><a href="#quantum-numbers">Quantum Numbers</a></li>
-    <li><a href="#photoelectric">Photoelectric Effect</a></li>
-    <li><a href="#hydrogen">Hydrogen Atom Transitions</a></li>
-    <li><a href="#orbitals">Orbital Shapes & Nodes</a></li>
-    <li><a href="#wien">Wien's Law</a></li>
-    <li><a href="#ionization">Ionization Energy</a></li>
-    <li><a href="#electron-config">Electron Configuration</a></li>
-    <li><a href="#debroglie">de Broglie Wavelength</a></li>
-    <li><a href="#photon-energy">Photon Energy & Conversions</a></li>
-    <li><a href="#stoichiometry">Stoichiometry & Moles</a></li>
-    <li><a href="#coulomb">Coulomb's Law</a></li>
-    <li><a href="#hydrates">Hydrates & Combustion</a></li>
-    <li><a href="#ionic">Ionic Compounds & Naming</a></li>
-    <li><a href="#lattice">Lattice Energy</a></li>
-    <li><a href="#lewis">Lewis Structures</a></li>
-    <li><a href="#vsepr">VSEPR & Molecular Geometry</a></li>
-    <li><a href="#polarity">Polarity</a></li>
-    <li><a href="#mo-theory">Molecular Orbital Theory</a></li>
-  </ol>
-</nav>
-
-<div class="controls">
-  <button onclick="expandAll()">▼ Expand All Answers</button>
-  <button onclick="collapseAll()">▲ Collapse All Answers</button>
-</div>
-
-<main>
-
-<section id="heisenberg">
-  <h2>1. Heisenberg Uncertainty Principle</h2>
-  <div class="formula">Δx · Δp ≥ ℏ/2</div>
-  
-  <div class="problem">
-    <h3>Problem 1.1 — Electron Localization</h3>
-    <p>An electron is localized within Δx = 250 pm. What is the minimum uncertainty in its velocity (m/s)?</p>
-    <p><i>Given: mₑ = 9.109 × 10⁻³¹ kg, ℏ = 1.0546 × 10⁻³⁴ J·s</i></p>
-    <details>
-      <summary>💡 Hint</summary>
-      <p>Convert picometers to meters first: 250 pm = 2.50 × 10⁻¹⁰ m. Then use Δv = ℏ / (2 · mₑ · Δx).</p>
-    </details>
-    <details class="answer">
-      <summary>✅ Worked Answer</summary>
-      <p>Δx = 2.50 × 10⁻¹⁰ m<br>
-      Δv = (1.0546 × 10⁻³⁴) / (2 × 9.109 × 10⁻³¹ × 2.50 × 10⁻¹⁰)<br>
-      = (1.0546 × 10⁻³⁴) / (4.555 × 10⁻⁴⁰)<br>
-      = <strong>2.3 × 10⁵ m/s</strong></p>
-      <p class="note">⚠️ This is enormous — nearly 0.08% the speed of light! Uncertainty is immense for subatomic particles.</p>
-    </details>
-  </div>
-</section>
-
-<section id="hydrates">
-  <h2>13. Hydrates & Combustion Analysis</h2>
-  
-  <div class="problem">
-    <h3>Problem 13.1 — Waters of Hydration</h3>
-    <p>A 246.9 g sample of CuSO₄·<i>x</i>H₂O is heated until 157.83 g of anhydrous CuSO₄ remains. Determine <i>x</i>.</p>
-    <p><i>Given: M(CuSO₄) = 159.61 g/mol, M(H₂O) = 18.015 g/mol</i></p>
-    <details>
-      <summary>💡 Hint</summary>
-      <p>Find the mass of water lost. Convert both water and CuSO₄ to moles, then compare their ratio.</p>
-    </details>
-    <details class="answer">
-      <summary>✅ Worked Answer</summary>
-      <p>Water lost = 246.9 − 157.83 = 89.07 g<br>
-      Moles of H₂O = 89.07 / 18.015 = 4.944 mol<br>
-      Moles of CuSO₄ = 157.83 / 159.61 = 0.9889 mol<br>
-      Ratio = 4.944 / 0.9889 ≈ 5.00<br>
-      Therefore <strong>x = 5</strong></p>
-    </details>
-  </div>
-
-  <div class="problem">
-    <h3>Problem 13.2 — Combustion Products</h3>
-    <p>What masses of CO₂ and H₂O form when 12.0 g of citric acid (C₆H₈O₇) burns completely?</p>
-    <p><i>Given: M(citric acid) = 192.12 g/mol</i></p>
-    <details>
-      <summary>💡 Hint</summary>
-      <p>Write the balanced combustion equation. One mole of C₆H₈O₇ produces 6 moles of CO₂ and 4 moles of H₂O.</p>
-    </details>
-    <details class="answer">
-      <summary>✅ Worked Answer</summary>
-      <p>Moles of citric acid = 12.0 / 192.12 = 0.06246 mol<br>
-      Moles of CO₂ = 6 × 0.06246 = 0.3748 mol<br>
-      Mass of CO₂ = 0.3748 × 44.01 = <strong>16.5 g</strong><br>
-      Moles of H₂O = 4 × 0.06246 = 0.2498 mol<br>
-      Mass of H₂O = 0.2498 × 18.015 = <strong>4.50 g</strong></p>
-    </details>
-  </div>
-
-  <div class="problem">
-    <h3>Problem 13.3 — Caffeine Combustion Analysis ⭐</h3>
-    <p>A 1.94 g sample of caffeine (C, H, N, O only) produces 3.52 g CO₂ and 0.901 g H₂O. A separate 2.50 g sample contains 0.722 g N. The molar mass is 194 g/mol. Determine the molecular formula.</p>
-    <details>
-      <summary>💡 Hint</summary>
-      <p>Use the second sample to find the nitrogen mass fraction. Get carbon from CO₂, hydrogen from H₂O, and oxygen by mass difference. Find the empirical formula, then scale to molecular formula using molar mass.</p>
-    </details>
-    <details class="answer">
-      <summary>✅ Worked Answer</summary>
-      <p><strong>Step 1: Find moles of each element</strong><br>
-      C: 3.52 g CO₂ / 44.01 = 0.0800 mol C<br>
-      H: 2 × (0.901 g H₂O / 18.015) = 0.100 mol H<br>
-      N: Fraction in sample = 0.722/2.50, so in 1.94 g: 1.94 × (0.722/2.50) = 0.560 g = 0.0400 mol N<br>
-      O: Total mass − C − H − N = 1.94 − 0.960 − 0.101 − 0.560 = 0.319 g = 0.0199 mol O</p>
-      <p><strong>Step 2: Find empirical formula</strong><br>
-      Ratio C:H:N:O = 0.0800:0.100:0.0400:0.0199 ≈ 4:5:2:1<br>
-      Empirical formula: <strong>C₄H₅N₂O</strong> (mass ≈ 97 g/mol)</p>
-      <p><strong>Step 3: Scale to molecular formula</strong><br>
-      194 / 97 = 2, so molecular formula = <strong>C₈H₁₀N₄O₂</strong></p>
-    </details>
-  </div>
-</section>
-
-<section id="ionic">
-  <h2>14. Ionic Compounds & Naming</h2>
-  
-  <div class="problem">
-    <h3>Problem 14.1 — Iron Oxides</h3>
-    <p>Write formulas for: (a) iron(II) oxide, (b) iron(III) oxide, (c) ammonium sulfate, (d) lithium sulfide.<br>
-    Why must the iron charge be specified?</p>
-    <details>
-      <summary>💡 Hint</summary>
-      <p>Oxide is O²⁻, sulfide is S²⁻, ammonium is NH₄⁺, sulfate is SO₄²⁻. Balance charges to get neutral compounds.</p>
-    </details>
-    <details class="answer">
-      <summary>✅ Worked Answer</summary>
-      <p>(a) <strong>FeO</strong> — one Fe²⁺, one O²⁻<br>
-      (b) <strong>Fe₂O₃</strong> — two Fe³⁺, three O²⁻<br>
-      (c) <strong>(NH₄)₂SO₄</strong> — two NH₄⁺, one SO₄²⁻<br>
-      (d) <strong>Li₂S</strong> — two Li⁺, one S²⁻</p>
-      <p class="note">Iron commonly forms more than one cation (+2 and +3), so the Roman numeral identifies its charge and distinguishes compounds.</p>
-    </details>
-  </div>
-</section>
-
-<section id="electron-config">
-  <h2>8. Electron Configuration & Anomalies</h2>
-  
-  <div class="problem">
-    <h3>Problem 8.1 — Chromium and Copper Exceptions ⭐</h3>
-    <p>(a) Predict the electron configurations of Cr (Z=24) and Cu (Z=29) using normal Aufbau rules.<br>
-    (b) Write their actual configurations.<br>
-    (c) Explain why these anomalies occur.</p>
-    <details>
-      <summary>💡 Hint</summary>
-      <p>Think about the special stability of exactly half-filled (d⁵) and fully filled (d¹⁰) subshells. One 4s electron "promotes" to 3d to reach these configurations.</p>
-    </details>
-    <details class="answer">
-      <summary>✅ Worked Answer</summary>
-      <p>(a) <strong>Predicted (wrong):</strong><br>
-      Cr = [Ar] 3d⁴ 4s²<br>
-      Cu = [Ar] 3d⁹ 4s²</p>
-      <p>(b) <strong>Actual configurations:</strong><br>
-      Cr = <strong>[Ar] 3d⁵ 4s¹</strong><br>
-      Cu = <strong>[Ar] 3d¹⁰ 4s¹</strong></p>
-      <p>(c) <strong>Why?</strong> Half-filled d⁵ and fully-filled d¹⁰ have extra stability from exchange energy. One 4s electron "promotes" to 3d to reach these special configurations.</p>
-      <p class="note">🧠 <strong>For Chem 1X, memorize:</strong> Cr: [Ar] 3d⁵ 4s¹ | Cu: [Ar] 3d¹⁰ 4s¹</p>
-    </details>
-  </div>
-
-  <div class="problem">
-    <h3>Problem 8.2 — Transition Metal Ions</h3>
-    <p>Write ground-state electron configurations for Mo⁺ and Cu⁺. Which is diamagnetic?</p>
-    <details>
-      <summary>💡 Hint</summary>
-      <p>Start with the actual neutral-atom configurations (Mo is another anomaly: [Kr] 4d⁵ 5s¹). Remove the outer s electron first.</p>
-    </details>
-    <details class="answer">
-      <summary>✅ Worked Answer</summary>
-      <p>Mo: [Kr] 4d⁵ 5s¹ → <strong>Mo⁺: [Kr] 4d⁵</strong><br>
-      Cu: [Ar] 3d¹⁰ 4s¹ → <strong>Cu⁺: [Ar] 3d¹⁰</strong></p>
-      <p><strong>Cu⁺ is diamagnetic</strong> because all its electrons are paired in the filled 3d¹⁰ subshell.<br>
-      Mo⁺ is paramagnetic because it has five unpaired electrons in 4d⁵.</p>
-    </details>
-  </div>
-</section>
-
-<section id="lewis">
-  <h2>16. Lewis Structures, Resonance & Formal Charge</h2>
-  
-  <div class="problem">
-    <h3>Problem 16.1 — COCl₂ and N₂F₄</h3>
-    <p>Draw Lewis structures for phosgene (COCl₂) and tetrafluorohydrazine (N₂F₄). State the molecular geometry around the central carbon and around each nitrogen.</p>
-    <details>
-      <summary>💡 Hint</summary>
-      <p>Try Cl–C(=O)–Cl for phosgene and F₂N–NF₂ for hydrazine. Count electron domains to determine geometry.</p>
-    </details>
-    <details class="answer">
-      <summary>✅ Worked Answer</summary>
-      <p><strong>COCl₂:</strong> Cl–C(=O)–Cl<br>
-      • C has three bonding domains (two C–Cl single bonds, one C=O double bond)<br>
-      • Geometry around C: <strong>trigonal planar</strong></p>
-      <p><strong>N₂F₄:</strong> F₂N–NF₂<br>
-      • Each N has three bonding domains and one lone pair<br>
-      • Geometry around each N: <strong>trigonal pyramidal</strong></p>
-    </details>
-  </div>
-
-  <div class="problem">
-    <h3>Problem 16.2 — NO₂ Radical</h3>
-    <p>Draw a reasonable Lewis structure for NO₂. Why can't all atoms have ordinary octets? Identify formal charges.</p>
-    <details>
-      <summary>💡 Hint</summary>
-      <p>Count total valence electrons: N(5) + 2×O(6) = 17 electrons. An odd number means you can't pair them all.</p>
-    </details>
-    <details class="answer">
-      <summary>✅ Worked Answer</summary>
-      <p><strong>Total valence electrons: 17</strong> → NO₂ is a radical with an unpaired electron.</p>
-      <p>One resonance form: O=N–O<br>
-      • N has one unpaired electron and formal charge <strong>+1</strong><br>
-      • Double-bonded O has formal charge <strong>0</strong><br>
-      • Single-bonded O has formal charge <strong>−1</strong></p>
-      <p class="note">The equivalent second resonance form exchanges which oxygen has the double bond.</p>
-    </details>
-  </div>
-
-  <div class="problem">
-    <h3>Problem 16.3 — IO₃⁻ Resonance</h3>
-    <p>Draw a low-formal-charge Lewis structure for IO₃⁻. How many equivalent resonance forms exist? What is the molecular shape?</p>
-    <details>
-      <summary>💡 Hint</summary>
-      <p>Try two I=O double bonds, one I–O⁻ single bond, and one lone pair on iodine. Use VSEPR to find the shape.</p>
-    </details>
-    <details class="answer">
-      <summary>✅ Worked Answer</summary>
-      <p>One representation: Two I=O bonds, one I–O⁻ bond, one lone pair on I<br>
-      • Formal charges: I(0), two double-bonded O(0), one single-bonded O(−1)<br>
-      • There are <strong>three equivalent resonance forms</strong> (the −1 charge can be on any oxygen)<br>
-      • VSEPR: 3 bonding domains + 1 lone pair = <strong>trigonal pyramidal</strong></p>
-    </details>
-  </div>
-
-  <div class="problem">
-    <h3>Problem 16.4 — Octet Rule Violation</h3>
-    <p>Which of the following does NOT follow the octet rule?<br>
-    (a) NF₃  (b) CBr₄  (c) I₂  (d) CO₂  (e) NO₂</p>
-    <details>
-      <summary>💡 Hint</summary>
-      <p>Count valence electrons for each. An odd total means at least one atom can't have a complete octet.</p>
-    </details>
-    <details class="answer">
-      <summary>✅ Worked Answer</summary>
-      <p><strong>(e) NO₂</strong> does not follow the octet rule.</p>
-      <p>NO₂ has 17 total valence electrons (odd number), so it's impossible for all atoms to have complete octets. It's a free radical with one unpaired electron on nitrogen.</p>
-    </details>
-  </div>
-</section>
-
-<section id="vsepr">
-  <h2>17. VSEPR & Molecular Geometry</h2>
-  
-  <div class="problem">
-    <h3>Problem 17.1 — IF₂⁻ and AsF₄⁻</h3>
-    <p>Predict the shapes and approximate bond angles of IF₂⁻ and AsF₄⁻.</p>
-    <details>
-      <summary>💡 Hint</summary>
-      <p>Count total electron domains around the central atom (bonding + lone pairs). Both have five domains.</p>
-    </details>
-    <details class="answer">
-      <summary>✅ Worked Answer</summary>
-      <p><strong>IF₂⁻:</strong> I has 2 bonding domains + 3 lone pairs = 5 total<br>
-      • Electron geometry: trigonal bipyramidal<br>
-      • Molecular shape: <strong>linear</strong><br>
-      • Bond angle: <strong>180°</strong></p>
-      <p><strong>AsF₄⁻:</strong> As has 4 bonding domains + 1 lone pair = 5 total<br>
-      • Electron geometry: trigonal bipyramidal<br>
-      • Molecular shape: <strong>seesaw</strong><br>
-      • Bond angles: distorted from ideal 90°, 120°, and 180°</p>
-    </details>
-  </div>
-
-  <div class="problem">
-    <h3>Problem 17.2 — H₂O vs H₃O⁺</h3>
-    <p>Which has a smaller bond angle: H₂O or H₃O⁺? Predict the H–N–H bond angle in CH₃NH₂.</p>
-    <details>
-      <summary>💡 Hint</summary>
-      <p>Count electron domains. Lone pairs repel more strongly than bonding pairs, compressing bond angles.</p>
-    </details>
-    <details class="answer">
-      <summary>✅ Worked Answer</summary>
-      <p><strong>H₂O:</strong> 2 bonding + 2 lone pairs = bent<br>
-      Bond angle ≈ <strong>104.5°</strong></p>
-      <p><strong>H₃O⁺:</strong> 3 bonding + 1 lone pair = trigonal pyramidal<br>
-      Bond angle ≈ <strong>113°</strong></p>
-      <p><strong>H₂O has the smaller bond angle</strong> because two lone pairs compress the bonding angle more than one lone pair does.</p>
-      <p><strong>CH₃NH₂:</strong> The N has 3 bonding + 1 lone pair = trigonal pyramidal<br>
-      H–N–H angle ≈ <strong>107°</strong></p>
-    </details>
-  </div>
-</section>
-
-<section id="polarity">
-  <h2>18. Molecular Polarity</h2>
-  
-  <div class="problem">
-    <h3>Problem 18.1 — Comparing Dipole Moments</h3>
-    <p>Which molecule in each pair has the larger dipole moment? Explain.<br>
-    (a) CO₂ or OCS<br>
-    (b) BF₃ or H₂O<br>
-    (c) Acetone (CH₃COCH₃) or PCl₅</p>
-    <details>
-      <summary>💡 Hint</summary>
-      <p>Consider molecular geometry. Symmetric molecules have bond dipoles that cancel, resulting in μ = 0.</p>
-    </details>
-    <details class="answer">
-      <summary>✅ Worked Answer</summary>
-      <p>(a) <strong>OCS has the larger dipole moment.</strong><br>
-      • CO₂ is linear and symmetric (O=C=O), so bond dipoles cancel → μ = 0<br>
-      • OCS is linear but asymmetric (O=C=S), so there's a net dipole toward O</p>
-      <p>(b) <strong>H₂O has the larger dipole moment.</strong><br>
-      • BF₃ is trigonal planar and symmetric, so bond dipoles cancel → μ = 0<br>
-      • H₂O is bent, so the two O–H dipoles add to give a net dipole</p>
-      <p>(c) <strong>Acetone has the larger dipole moment.</strong><br>
-      • PCl₅ is trigonal bipyramidal and symmetric → μ = 0<br>
-      • Acetone has a substantial C=O dipole and is not symmetric</p>
-    </details>
-  </div>
-
-  <div class="problem">
-    <h3>Problem 18.2 — Polar or Nonpolar?</h3>
-    <p>Predict whether each molecule is polar or nonpolar:<br>
-    (a) CI₄  (b) CH₃OH  (c) CH₃COCH₃ (acetone)</p>
-    <details>
-      <summary>💡 Hint</summary>
-      <p>Draw Lewis structures and determine molecular geometry. Look for symmetry.</p>
-    </details>
-    <details class="answer">
-      <summary>✅ Worked Answer</summary>
-      <p>(a) <strong>CI₄: Nonpolar</strong><br>
-      • Tetrahedral geometry, all four C–I bonds are identical<br>
-      • Symmetric → dipoles cancel</p>
-      <p>(b) <strong>CH₃OH: Polar</strong><br>
-      • Contains an O–H bond with large electronegativity difference<br>
-      • Bent at the oxygen → net dipole moment</p>
-      <p>(c) <strong>CH₃COCH₃ (acetone): Polar</strong><br>
-      • The C=O carbonyl bond has a strong dipole<br>
-      • Molecular shape is not symmetric → net dipole</p>
-    </details>
-  </div>
-</section>
-
-<section id="lattice">
-  <h2>15. Lattice Energy</h2>
-  
-  <div class="problem">
-    <h3>Problem 15.1 — Comparing Lattice Energies</h3>
-    <p>Rank the following by increasing magnitude of lattice energy (lowest → highest):<br>
-    CsI, NaI, MgI₂</p>
-    <details>
-      <summary>💡 Hint</summary>
-      <p>Lattice energy ∝ (q₁ × q₂) / r. Consider both charge and ionic radius.</p>
-    </details>
-    <details class="answer">
-      <summary>✅ Worked Answer</summary>
-      <p><strong>CsI < NaI < MgI₂</strong></p>
-      <p><strong>MgI₂</strong> has the largest magnitude because Mg²⁺ has:<br>
-      • Greater charge (+2 vs +1)<br>
-      • Smaller radius than Cs⁺ or Na⁺</p>
-      <p><strong>NaI > CsI</strong> because Na⁺ is much smaller than Cs⁺, leading to shorter interionic distance and stronger attraction.</p>
-      <p class="note">⚠️ Note: The correct formula for magnesium iodide is MgI₂ (not MgI) to balance charges: Mg²⁺ + 2I⁻.</p>
-    </details>
-  </div>
-</section>
-
-<section id="mo-theory">
-  <h2>19. Molecular Orbital Theory</h2>
-  
-  <div class="problem">
-    <h3>Problem 19.1 — σ Bonding vs σ* Antibonding</h3>
-    <p>Compare the σ₁ₛ bonding and σ*₁ₛ antibonding molecular orbitals in H₂ in terms of:<br>
-    (a) Orbital overlap<br>
-    (b) Electron density between nuclei<br>
-    (c) Energy relative to atomic orbitals<br>
-    (d) Effect on bond order</p>
-    <details>
-      <summary>💡 Hint</summary>
-      <p>Bonding MOs result from constructive interference; antibonding MOs from destructive interference.</p>
-    </details>
-    <details class="answer">
-      <summary>✅ Worked Answer</summary>
-      <p><strong>σ₁ₛ (bonding):</strong><br>
-      (a) Results from <strong>constructive overlap</strong> of 1s atomic orbitals<br>
-      (b) <strong>Increases electron density between nuclei</strong><br>
-      (c) <strong>Lower energy</strong> than the atomic 1s orbitals<br>
-      (d) <strong>Increases bond order</strong> when occupied</p>
-      <p><strong>σ*₁ₛ (antibonding):</strong><br>
-      (a) Results from <strong>destructive overlap</strong> of 1s atomic orbitals<br>
-      (b) <strong>Creates a node between nuclei</strong> (zero electron density)<br>
-      (c) <strong>Higher energy</strong> than the atomic 1s orbitals<br>
-      (d) <strong>Decreases bond order</strong> when occupied</p>
-    </details>
-  </div>
-
-  <div class="problem">
-    <h3>Problem 19.2 — O₂ MO Diagram</h3>
-    <p>Using valence MO theory for O₂:<br>
-    (a) Determine the bond order<br>
-    (b) Is O₂ paramagnetic or diamagnetic?<br>
-    (c) Is the O₂⁻ bond longer or shorter than O₂?</p>
-    <details>
-      <summary>💡 Hint</summary>
-      <p>O₂ has 12 valence electrons. Fill the MO diagram: σ₂ₛ, σ*₂ₛ, σ₂ₚ, π₂ₚ (two degenerate), π*₂ₚ (two degenerate).</p>
-    </details>
-    <details class="answer">
-      <summary>✅ Worked Answer</summary>
-      <p><strong>Electron configuration:</strong> σ₂ₛ² σ*₂ₛ² σ₂ₚ² π₂ₚ⁴ π*₂ₚ²</p>
-      <p>(a) <strong>Bond order = (bonding − antibonding) / 2</strong><br>
-      = (8 − 4) / 2 = <strong>2</strong></p>
-      <p>(b) The two π*₂ₚ electrons occupy separate degenerate orbitals (Hund's rule)<br>
-      → Two unpaired electrons → <strong>O₂ is paramagnetic</strong></p>
-      <p>(c) O₂⁻ adds one antibonding electron → π*₂ₚ³<br>
-      Bond order = (8 − 5) / 2 = 1.5<br>
-      Lower bond order → <strong>O₂⁻ bond is longer</strong></p>
-    </details>
-  </div>
-
-  <div class="problem">
-    <h3>Problem 19.3 — MO Theory vs Lewis Structures</h3>
-    <p>Which feature of molecular orbital theory allows it to correctly predict bond polarity when Lewis structures are misleading?<br>
-    (a) MO theory assigns formal charges more accurately<br>
-    (b) MO theory shows bonding MOs can be skewed toward one atom<br>
-    (c) MO theory assumes all bonds have identical electron distribution<br>
-    (d) MO theory states electronegativity doesn't influence bonding</p>
-    <details>
-      <summary>💡 Hint</summary>
-      <p>In heteronuclear molecules, the more electronegative atom contributes more to bonding MOs.</p>
-    </details>
-    <details class="answer">
-      <summary>✅ Worked Answer</summary>
-      <p><strong>(b) MO theory shows how atomic orbitals mix to produce bonding MOs that may be skewed toward one atom, revealing unequal electron density.</strong></p>
-      <p>In a heteronuclear diatomic like HF, the bonding MO has greater amplitude near the more electronegative F atom, correctly predicting the bond's polarity. Lewis structures just show a shared pair and can't represent this asymmetry without additional notation.</p>
-    </details>
-  </div>
-</section>
-
-</main>
-
-<footer>
-  <p><strong>⚗️ Chem 1X Practice Problems</strong></p>
-  <p>Good luck on your exam! Review these problems thoroughly and understand the underlying concepts.</p>
-</footer>
-</div>
-
-<script>
-function expandAll() {
-  document.querySelectorAll('details').forEach(d => d.open = true);
-}
-function collapseAll() {
-  document.querySelectorAll('details').forEach(d => d.open = false);
-}
-</script>
-</body>
-</html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Chem 1X Practice Problems</title><style>
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:85px}body{margin:0;font-family:'Segoe UI',Arial,sans-serif;background:#f0f4f8;color:#222;line-height:1.65}header{background:linear-gradient(135deg,#1a237e,#283593);color:white;padding:26px 24px;text-align:center}header h1{font-size:1.85em;margin:0 0 6px}header p{opacity:.9;margin:0}.controls{background:white;padding:12px 20px;display:flex;gap:10px;flex-wrap:wrap;justify-content:center;border-bottom:2px solid #e0e0e0;position:sticky;top:0;z-index:10;box-shadow:0 2px 6px #0001}button{padding:8px 18px;border:0;border-radius:20px;cursor:pointer;font-size:.88em;font-weight:700;background:#1565c0;color:white}button.secondary{background:#6d4c41}button.download{background:#00695c}button:hover{filter:brightness(1.1)}button:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid #ff9800;outline-offset:3px}main{max-width:960px;margin:auto;padding:0 20px}.toc,.section{background:white;margin:18px 0;border-radius:12px;box-shadow:0 2px 10px #0001}.toc{padding:22px 28px}.toc h2{color:#1a237e;margin:0 0 12px;font-size:1.2em}.toc ol{padding-left:20px;column-count:2;column-gap:24px;margin:0}.toc li{margin:5px 0;break-inside:avoid}.toc a{color:#1565c0;text-decoration:none;font-weight:500}.toc a:hover{text-decoration:underline}.section{overflow:hidden}.sh{padding:16px 26px;color:white;display:flex;align-items:center;gap:12px;background:linear-gradient(135deg,var(--color),#263238)}.num{background:#ffffff40;border-radius:50%;min-width:34px;height:34px;display:flex;align-items:center;justify-content:center;font-weight:bold}.sh h2{font-size:1.15em;margin:0}.fref{margin-left:auto;background:#ffffff30;border-radius:8px;padding:4px 10px;font-size:.78em;font-family:monospace}.prob{padding:18px 26px;border-bottom:1px solid #eee}.prob:last-child{border-bottom:0}.ptitle{font-weight:700;font-size:.97em;margin:0 0 10px;display:flex;gap:8px;flex-wrap:wrap;align-items:center}.pbadge{background:#e8eaf6;color:#3949ab;border-radius:12px;padding:2px 10px;font-size:.75em}.star{background:#fff3e0;color:#c44b00}.prob p{margin:7px 0;font-size:.95em}.fbox{background:#f8f9fa;border-left:3px solid #aaa;padding:9px 14px;border-radius:0 8px 8px 0;margin:8px 0;font-family:monospace;font-size:.88em;color:#555}details{background:#fffbea;border:1px solid #ffc107;border-radius:8px;padding:8px 14px;margin:10px 0;font-size:.9em}details.answer{background:#f0fff4;border-color:#28a745}summary{cursor:pointer;font-weight:700;color:#856404}details.answer summary{color:#155724}.solution{padding-top:7px}.step{margin:6px 0;padding-left:12px;border-left:2px solid #28a745}.final{background:#155724;color:white;display:inline-block;padding:3px 12px;border-radius:8px;font-weight:bold;margin-top:8px}.note{background:#e3f2fd;border-radius:8px;padding:9px 14px;margin:9px 0;font-size:.9em;color:#0d47a1}.table-wrap{overflow-x:auto}table{border-collapse:collapse;width:100%;margin:10px 0;font-size:.88em}th{background:#e8eaf6;padding:7px 11px;text-align:left}td{padding:6px 11px;border-bottom:1px solid #eee}footer{text-align:center;padding:28px;color:#666;font-size:.88em}footer p{margin:6px 0}.intro{padding:14px 26px;border-bottom:1px solid #eee;margin:0;color:#555}@media(max-width:650px){main{padding:0 10px}.toc ol{column-count:1}.sh{flex-wrap:wrap;padding:16px}.fref{margin-left:46px}.prob{padding:18px 16px}header h1{font-size:1.5em}.controls{padding:8px;gap:6px}button{padding:8px 12px}html{scroll-padding-top:120px}}@media print{body{background:white}.controls{display:none}.section,.toc{box-shadow:none;border:1px solid #ccc}.sh{color:#222;background:#eee}.num{background:#ddd}.prob{break-inside:avoid}.toc ol{column-count:2}details{border-color:#aaa}header{background:white;color:#222}.final{background:#eee;color:#155724}}
+</style></head><body><header><h1>Chem 1X Practice Problems</h1><p>29 sections · 41 problems · Interactive hints and worked answers</p></header><nav class="controls" aria-label="Answer controls"><button id="expand">▼ Expand All Answers</button><button id="collapse" class="secondary">▲ Collapse All Answers</button><button id="download" class="download">Download HTML</button></nav><main><nav class="toc" aria-label="Table of contents"><h2>📋 Table of Contents</h2><ol id="contents"></ol></nav><div id="problems"></div></main><footer><p>Chem 1X Practice Problems · 29 sections · 41 problems</p><p>Good luck with your studies! 🎓</p></footer><script>
+const sections=[
+{id:'s1',num:'1',title:'Heisenberg Uncertainty Principle',color:'#7b1fa2',formula:'Δx · Δp ≥ ℏ/2',problems:[
+{label:'Problem 1.1 — Electron Localization',badge:'Calculation',q:'An electron is localized within a region of <b>Δx = 250 picometers</b>. What is the minimum uncertainty in its velocity, Δv<sub>min</sub>, in m/s? Report to two significant figures.<br>(m<sub>e</sub> = 9.109 × 10<sup>−31</sup> kg, ℏ = 1.0546 × 10<sup>−34</sup> J·s)',f:'Δv<sub>min</sub> = ℏ / (2 · m · Δx)',h:'Convert picometers to meters first: 250 pm = 250 × 10<sup>−12</sup> m = 2.50 × 10<sup>−10</sup> m. Then plug directly into the formula.',steps:['Δx = 250 × 10<sup>−12</sup> m = 2.50 × 10<sup>−10</sup> m','Δv = ℏ / (2 · m<sub>e</sub> · Δx) = (1.0546 × 10<sup>−34</sup>) / (2 × 9.109 × 10<sup>−31</sup> × 2.50 × 10<sup>−10</sup>)','Denominator = 4.555 × 10<sup>−40</sup> kg·m','Δv = 1.0546 × 10<sup>−34</sup> / 4.555 × 10<sup>−40</sup> = 2.315 × 10<sup>5</sup> m/s'],final:'Δv<sub>min</sub> ≈ 2.3 × 10⁵ m/s',note:'⚠️ This is enormous — nearly 0.08% the speed of light! Uncertainty is immense for subatomic particles.'},
+{label:'Problem 1.2 — Electron vs. Bowling Ball',badge:'Comparison',q:'Both an electron (m = 9.109 × 10<sup>−31</sup> kg) and a bowling ball (m = 5.0 kg) are confined to a position uncertainty of Δx = 1.0 nm. Calculate Δv<sub>min</sub> for each. What does the comparison reveal?',h:'Same formula, different masses. Note how much heavier the bowling ball is — mass is in the denominator, so a bigger mass means a smaller (and practically immeasurable) velocity uncertainty.',steps:['Δx = 1.0 × 10<sup>−9</sup> m for both','<b>Electron:</b> Δv = 1.0546×10<sup>−34</sup> / (2 × 9.109×10<sup>−31</sup> × 1.0×10<sup>−9</sup>) = <b>5.8 × 10<sup>4</sup> m/s</b>','<b>Bowling ball:</b> Δv = 1.0546×10<sup>−34</sup> / (2 × 5.0 × 1.0×10<sup>−9</sup>) = <b>1.1 × 10<sup>−26</sup> m/s</b> — effectively zero!'],final:'Electron: ~5.8 × 10⁴ m/s | Bowling ball: ~10⁻²⁶ m/s',note:'For everyday objects, quantum uncertainty in these variables is completely negligible.'}]},
+{id:'s2',num:'2',title:'Quantum Numbers (n, ℓ, m<sub>ℓ</sub>, m<sub>s</sub>)',color:'#1565c0',formula:'ℓ: 0→n−1 | m<sub>ℓ</sub>: −ℓ→+ℓ | m<sub>s</sub>: ±½',problems:[
+{label:'Problem 2.1 — Valid or Invalid?',badge:'Conceptual',q:'For each set of quantum numbers, state <b>VALID</b> or <b>INVALID</b> and explain why if invalid:',table:'<tr><th>#</th><th>n</th><th>ℓ</th><th>m<sub>ℓ</sub></th><th>m<sub>s</sub></th></tr><tr><td>a</td><td>3</td><td>3</td><td>0</td><td>+½</td></tr><tr><td>b</td><td>2</td><td>1</td><td>−1</td><td>−½</td></tr><tr><td>c</td><td>4</td><td>0</td><td>1</td><td>+½</td></tr><tr><td>d</td><td>5</td><td>3</td><td>−2</td><td>+½</td></tr><tr><td>e</td><td>3</td><td>2</td><td>1</td><td>0</td></tr>',h:'Three rules: (1) ℓ must be 0, 1, 2 … up to n−1. (2) m<sub>ℓ</sub> must be an integer from −ℓ to +ℓ. (3) m<sub>s</sub> can only be +½ or −½.',steps:['<b>a) INVALID</b> — When n = 3, ℓ can only be 0, 1, or 2. ℓ = 3 is not allowed.','<b>b) VALID</b> — n=2, ℓ=1 (p orbital ✓), m<sub>ℓ</sub>=−1 ✓ (within −1 to +1), m<sub>s</sub>=−½ ✓','<b>c) INVALID</b> — When ℓ = 0, the only allowed value is m<sub>ℓ</sub> = 0. m<sub>ℓ</sub> = 1 is not permitted.','<b>d) VALID</b> — n=5, ℓ=3 (f orbital ✓ since ℓ ≤ 4), m<sub>ℓ</sub>=−2 ✓, m<sub>s</sub>=+½ ✓','<b>e) INVALID</b> — m<sub>s</sub> = 0 is not allowed. Spin must be exactly +½ or −½.']},
+{label:'Problem 2.2 — The 4f Subshell',badge:'Enumeration',q:'For the <b>4f subshell</b>: (a) What are all allowed values of m<sub>ℓ</sub>? (b) How many orbitals are in this subshell? (c) What is the maximum number of electrons it can hold?',steps:['4f: n = 4, ℓ = 3','(a) m<sub>ℓ</sub> = −3, −2, −1, 0, +1, +2, +3 (seven values)','(b) # orbitals = 2ℓ + 1 = 2(3) + 1 = <b>7 orbitals</b>','(c) Max electrons = 7 × 2 = <b>14 electrons</b>'],final:'4f: 7 orbitals, max 14 electrons'}]},
+{id:'s3',num:'3',title:'Photoelectric Effect &amp; Work Function',color:'#c62828',formula:'KE = hν − Φ | v = √(2KE/mₑ)',problems:[
+{label:'Problem 3.1 — Find Electron Speed from λ and Φ',badge:'Multi-step',q:'A metal has a work function Φ = 2.20 eV. Light of wavelength <b>410 nm</b> strikes the surface. (a) What is the frequency of the light? (b) What is the photon energy in eV? (c) What is the kinetic energy of the ejected electron in eV? (d) What is the electron\'s speed?<br>(m<sub>e</sub> = 9.109 × 10<sup>−31</sup> kg, 1 eV = 1.602 × 10<sup>−19</sup> J)',f:'E<sub>photon</sub> = hc/λ | KE = E<sub>photon</sub> − Φ | v = √(2·KE/m<sub>e</sub>)',h:'Three formulas in sequence — work left to right: λ → ν → E<sub>photon</sub>(eV) → KE → v. Convert eV ↔ J carefully at each step!',steps:['(a) ν = c/λ = (3.00×10<sup>8</sup> m/s) / (410×10<sup>−9</sup> m) = <b>7.32 × 10<sup>14</sup> Hz</b>','(b) E<sub>photon</sub> = hν = (6.626×10<sup>−34</sup>)(7.32×10<sup>14</sup>) = 4.85×10<sup>−19</sup> J ÷ 1.602×10<sup>−19</sup> = <b>3.03 eV</b>','(c) KE = 3.03 − 2.20 = <b>0.83 eV</b> = 0.83 × 1.602×10<sup>−19</sup> = 1.33 × 10<sup>−19</sup> J','(d) v = √(2 × 1.33×10<sup>−19</sup> / 9.109×10<sup>−31</sup>) = √(2.92×10<sup>11</sup>) = <b>5.4 × 10<sup>5</sup> m/s</b>'],final:'Electron speed ≈ 5.4 × 10⁵ m/s'},
+{label:'Problem 3.2 — Find the Work Function',badge:'⭐ Direct Exam Problem',star:true,q:'Light of wavelength <b>532.0 nm</b> hits a clean metal surface. The fastest ejected electrons have a speed of <b>3.41 × 10<sup>5</sup> m/s</b>.<br>(a) Find the frequency ν of the light in Hz. (b) Find the photon energy in eV. (c) Find the work function Φ in eV.',f:'Φ = E<sub>photon</sub> − ½m<sub>e</sub>v²',h:'This is the reverse of Problem 3.1 — you know the electron\'s speed, so calculate KE first (½mv²), then subtract it from E<sub>photon</sub> to find Φ.',steps:['(a) ν = c/λ = 3.00×10<sup>8</sup> / 532.0×10<sup>−9</sup> = <b>5.639 × 10<sup>14</sup> Hz</b>','(b) E<sub>photon</sub> = hν = 6.626×10<sup>−34</sup> × 5.639×10<sup>14</sup> = 3.736×10<sup>−19</sup> J ÷ 1.602×10<sup>−19</sup> = <b>2.33 eV</b>','(c) KE = ½m<sub>e</sub>v² = ½ × 9.109×10<sup>−31</sup> × (3.41×10<sup>5</sup>)² = 5.30×10<sup>−20</sup> J = 0.331 eV','Φ = 2.33 − 0.33 = <b>2.00 eV</b>'],final:'Φ ≈ 2.00 eV'}]},
+{id:'s4',num:'4',title:'Hydrogen Atom Energy Transitions',color:'#2e7d32',formula:'Eₙ = −13.598 eV / n²',problems:[
+{label:'Problem 4.1 — Balmer Series: n=6 → n=2',badge:'⭐ 45% Missed on Exam',star:true,q:'A hydrogen electron transitions from n = 6 to n = 2. (a) Calculate the energy of the emitted photon in eV. (b) Calculate the wavelength λ in nm. (c) Is this UV, visible, or IR?<br>Use E<sub>n</sub> = −2.18 × 10<sup>−18</sup> J × (1/n²).',f:'ΔE = E<sub>final</sub> − E<sub>initial</sub> | λ = hc / |ΔE|',h:'Calculate E<sub>6</sub> and E<sub>2</sub> separately, then ΔE = E<sub>2</sub> − E<sub>6</sub>. A negative ΔE means emission (energy leaves the atom). Use |ΔE| in the wavelength formula.',steps:['E<sub>6</sub> = −2.18×10<sup>−18</sup> × (1/36) = −6.056 × 10<sup>−20</sup> J','E<sub>2</sub> = −2.18×10<sup>−18</sup> × (1/4) = −5.45 × 10<sup>−19</sup> J','ΔE = E<sub>2</sub> − E<sub>6</sub> = −5.45×10<sup>−19</sup> − (−6.056×10<sup>−20</sup>) = −4.844 × 10<sup>−19</sup> J (negative → emission ✓)','E<sub>photon</sub> = |ΔE| = 4.844×10<sup>−19</sup> J ÷ 1.602×10<sup>−19</sup> J/eV = <b>3.02 eV</b>','λ = hc/|ΔE| = (1.988×10<sup>−25</sup>) / (4.844×10<sup>−19</sup>) = 4.10×10<sup>−7</sup> m = <b>410 nm</b>','410 nm is <b>visible violet light</b> (Balmer series).'],final:'E<sub>photon</sub> ≈ 3.02 eV | λ ≈ 410 nm — visible violet'},
+{label:'Problem 4.2 — 3p → 1s Emission in eV',badge:'Calculation',q:'A hydrogen atom has its electron in a 3p orbital. It transitions to 1s and emits light. (a) Calculate the emitted photon energy in eV to three significant digits. (b) Find the wavelength in nm.<br>Use E<sub>n</sub> = −13.598 eV / n².',h:'E<sub>photon</sub> = |E<sub>1</sub> − E<sub>3</sub>|. Calculate each level, subtract, and take the absolute value — that\'s the energy of the emitted photon. Note: the orbital label (3p) doesn\'t change the energy in this hydrogen model; only n matters.',steps:['E<sub>1</sub> = −13.598 / 1² = −13.598 eV','E<sub>3</sub> = −13.598 / 3² = −13.598 / 9 = −1.511 eV','E<sub>photon</sub> = |E<sub>1</sub> − E<sub>3</sub>| = |−13.598 − (−1.511)| = <b>12.1 eV</b>','Convert to J: 12.087 × 1.602×10<sup>−19</sup> = 1.937×10<sup>−18</sup> J','λ = 1.988×10<sup>−25</sup> / 1.937×10<sup>−18</sup> = 1.026×10<sup>−7</sup> m = <b>102.6 nm</b> (UV — Lyman series)'],final:'E<sub>photon</sub> = 12.1 eV | λ ≈ 103 nm (UV)'},
+{label:'Problem 4.3 — Ionization Wavelength from Ground State',badge:'Conceptual + Calc',q:'A hydrogen atom is in the ground state (n = 1, ℓ = 0). What is the longest-wavelength photon that could ionize the atom (promote the electron to n → ∞)? Report λ in nm to three significant figures.',h:'At n = ∞, E<sub>∞</sub> = 0. So the required photon energy equals exactly |E<sub>1</sub>|. “Longest wavelength” means minimum photon energy — just barely enough to ionize.',steps:['E<sub>∞</sub> = 0 | E<sub>1</sub> = −13.598 eV','Required energy = 0 − (−13.598) = 13.598 eV = 13.598 × 1.602×10<sup>−19</sup> = 2.179 × 10<sup>−18</sup> J','λ = hc/E = 1.988×10<sup>−25</sup> / 2.179×10<sup>−18</sup> = 9.12 × 10<sup>−8</sup> m = <b>91.2 nm</b>','This is the <b>Lyman series limit</b> — extreme ultraviolet (far UV).'],final:'λ<sub>ionization</sub> = 91.2 nm (extreme UV)'}]},
+{id:'s5',num:'5',title:'Orbital Shapes, Nodes &amp; Nodal Planes',color:'#e65100',formula:'Radial = n−ℓ−1 | Angular = ℓ | Total = n−1',problems:[
+{label:'Problem 5.1 — Node Counting Table',badge:'Conceptual',q:'Complete the table — find radial nodes, angular nodes, and total nodes for each orbital:',table:'<tr><th>Orbital</th><th>n</th><th>ℓ</th><th>Radial nodes (n−ℓ−1)</th><th>Angular nodes (ℓ)</th><th>Total (n−1)</th></tr><tr><td>1s</td><td>1</td><td>0</td><td>?</td><td>?</td><td>?</td></tr><tr><td>2s</td><td>2</td><td>0</td><td>?</td><td>?</td><td>?</td></tr><tr><td>2p</td><td>2</td><td>1</td><td>?</td><td>?</td><td>?</td></tr><tr><td>3s</td><td>3</td><td>0</td><td>?</td><td>?</td><td>?</td></tr><tr><td>3p</td><td>3</td><td>1</td><td>?</td><td>?</td><td>?</td></tr><tr><td>3d</td><td>3</td><td>2</td><td>?</td><td>?</td><td>?</td></tr>',a:'<div class="table-wrap"><table><tr><th>Orbital</th><th>Radial nodes</th><th>Angular nodes</th><th>Total nodes</th></tr><tr><td>1s</td><td>0</td><td>0</td><td>0</td></tr><tr><td>2s</td><td>1</td><td>0</td><td>1</td></tr><tr><td>2p</td><td>0</td><td>1</td><td>1</td></tr><tr><td>3s</td><td>2</td><td>0</td><td>2</td></tr><tr><td>3p</td><td>1</td><td>1</td><td>2</td></tr><tr><td>3d</td><td>0</td><td>2</td><td>2</td></tr></table></div>',note:'💡 Pattern: total nodes always = n − 1. As ℓ increases (more angular nodes), radial nodes decrease to compensate.'},
+{label:'Problem 5.2 — Orbital Descriptions + Nodal Planes of 3d<sub>xy</sub>',badge:'⭐ Direct Exam Question',star:true,q:'For each orbital: describe the shape, state the number of each type of node, and identify any nodal planes.<br><b>Orbitals: 3s | 2p<sub>y</sub> | 3d<sub>xy</sub> | 3d<sub>z²</sub></b>',h:'The subscript tells you orientation (p<sub>y</sub> points along y; d<sub>xy</sub> has lobes between x and y axes). The ± phase signs on lobes are just the math signs of ψ — not charges! Angular nodes for these real d orbitals (ℓ=2) are planes, except d<sub>z²</sub> which has conical nodes.',steps:['<b>3s:</b> Spherical. 2 radial nodes (two concentric spherical shells), 0 nodal planes. Three concentric regions of alternating wavefunction phase (+/−/+).','<b>2p<sub>y</sub>:</b> Dumbbell shape with two lobes oriented along the <b>y-axis</b>. 0 radial nodes, 1 nodal plane — the <b>xz-plane</b>. Upper and lower lobes have opposite phase signs.','<b>3d<sub>xy</sub>:</b> Four-lobed cloverleaf. Lobes point between the x and y axes (at 45°). 0 radial nodes, <b>2 nodal planes — the xz-plane and the yz-plane</b>. Lobes alternate in phase.','<b>3d<sub>z²</sub>:</b> Unique: two large lobes along the <b>z-axis</b> plus a torus (donut) ring in the xy-plane. 0 radial nodes, 2 angular nodes — but they are <b>conical nodes</b>, not flat planes.'],final:'3d<sub>xy</sub> has 2 nodal planes: the xz-plane and the yz-plane',note:'💡 When drawing orbitals on x-y axes: ± signs show phase, not charge. Always label which axis each lobe points along or between!'}]},
+{id:'s6',num:'6',title:'Wien\'s Displacement Law (λ<sub>max</sub>)',color:'#00695c',formula:'λ<sub>max</sub> · T = 2.898 × 10⁻³ m·K',problems:[
+{label:'Problem 6.1 — Earth\'s Peak Emission',badge:'Calculation',q:'Earth\'s average surface temperature is approximately <b>288 K</b>. Calculate Earth\'s peak thermal-emission wavelength, λ<sub>max</sub>, in μm. Report to two significant figures.',f:'λ<sub>max</sub> = (2.898 × 10⁻³ m·K) / T',h:'Plug in T = 288 K directly. Then convert meters to micrometers: 1 m = 10<sup>6</sup> μm.',steps:['λ<sub>max</sub> = 2.898×10<sup>−3</sup> m·K / 288 K = 1.007 × 10<sup>−5</sup> m','Convert: 1.007×10<sup>−5</sup> m × 10<sup>6</sup> μm/m = <b>10 μm</b>'],final:'λ<sub>max</sub> ≈ 10 μm — mid infrared',note:'This is why Earth emits IR radiation, not visible light. The Sun (~5778 K) peaks at ~500 nm (visible green). Hotter = shorter wavelength.'},
+{label:'Problem 6.2 — Find Temperature from λ<sub>max</sub>',badge:'Reverse Calculation',q:'A distant star emits peak thermal radiation at λ<sub>max</sub> = <b>580 nm</b>. What is the surface temperature of the star? Is it hotter or cooler than our Sun (T<sub>☉</sub> ≈ 5778 K)?',h:'Rearrange Wien\'s law: T = (2.898×10<sup>−3</sup>) / λ<sub>max</sub>. Convert nm → m first!',steps:['λ<sub>max</sub> = 580 nm = 5.80 × 10<sup>−7</sup> m','T = 2.898×10<sup>−3</sup> / 5.80×10<sup>−7</sup> = <b>4,997 K ≈ 5,000 K</b>','5,000 K &lt; 5,778 K → this star is <b>slightly cooler</b> than the Sun.'],final:'T ≈ 5,000 K — slightly cooler than the Sun'}]},
+{id:'s7',num:'7',title:'Ionization Energy Trends',color:'#4527a0',formula:'Large jump in IE → core-electron removal begins',problems:[
+{label:'Problem 7.1 — Identify the Element',badge:'Pattern Recognition',q:'An element has the following successive ionization energies. Which element is it?',table:'<tr><th>Ionization</th><th>Energy (kJ/mol)</th></tr><tr><td>1st</td><td>578</td></tr><tr><td>2nd</td><td>1,820</td></tr><tr><td>3rd</td><td>2,750</td></tr><tr><td>4th</td><td>11,600</td></tr><tr><td>5th</td><td>14,830</td></tr>',after:'A) Na &nbsp; B) Mg &nbsp; C) Al &nbsp; D) Si',h:'Find where the <i>big jump</i> in ionization energy occurs. The jump happens when you\'ve removed all the valence electrons and start pulling from the filled core shell. Count the ionizations before the jump = number of valence electrons.',steps:['The enormous jump occurs between the <b>3rd IE</b> (2,750 kJ/mol) and the <b>4th IE</b> (11,600 kJ/mol).','This means there are <b>3 valence electrons</b> before hitting the core — placing this element in <b>Group 13</b>.','In Period 3, the Group 13 element is <b>Al (Aluminum)</b>: [Ne] 3s² 3p¹'],final:'Answer: C) Al — 3 valence electrons, Group 13'},
+{label:'Problem 7.2 — Rank Ionization Energies',badge:'Trend Analysis',q:'Rank the following elements in order of <b>increasing</b> first ionization energy (lowest → highest): <b>Na, F, Ne, O, N, Li</b>. Explain any exceptions to the general period trend.',h:'General trend: IE increases across a period (left → right) and up a group. But there\'s a famous exception between N and O — think about N\'s half-filled 2p³ subshell!',steps:['General trend across Period 2: IE increases left → right (increasing Z<sub>eff</sub>).','<b>Exception: N &gt; O</b> — Nitrogen has a half-filled 2p³ (one electron in each p orbital, all same spin). This maximizes exchange stabilization; oxygen also has a paired 2p electron that is easier to remove.','<b>Na and Li:</b> Both Group 1, but Na is in Period 3 (larger, more shielded) so Na &lt; Li.','Full ranking: <b>Na &lt; Li &lt; O &lt; N &lt; F &lt; Ne</b>'],final:'Na &lt; Li &lt; O &lt; N &lt; F &lt; Ne',note:'💡 Similar reasoning explains why Be &gt; B (B removes from 2p, easier than Be removing from 2s).'}]},
+{id:'s8',num:'8',title:'Electron Configuration (&amp; Anomalies)',color:'#0277bd',formula:'Aufbau + Pauli + Hund\'s | Cr &amp; Cu are exceptions!',problems:[
+{label:'Problem 8.1 — Write Configurations',badge:'Direct Practice',q:'Write the full and noble-gas abbreviated electron configurations for: (a) Se (Z=34) (b) Xe (Z=54) (c) Sr (Z=38). Also: (d) What is the charge and configuration of the most stable ion of Sr?',h:'Fill in Aufbau order: 1s, 2s, 2p, 3s, 3p, 4s, 3d, 4p, 5s, 4d, 5p… Se is in Period 4, Group 16 (6 valence electrons). Sr is in Group 2 — it will lose both s electrons to form its most stable ion.',steps:['(a) <b>Se:</b> Full: 1s² 2s² 2p⁶ 3s² 3p⁶ 3d¹⁰ 4s² 4p⁴ | Abbreviated: <b>[Ar] 3d¹⁰ 4s² 4p⁴</b>','(b) <b>Xe:</b> Full: 1s² 2s² 2p⁶ 3s² 3p⁶ 3d¹⁰ 4s² 4p⁶ 4d¹⁰ 5s² 5p⁶ | Abbreviated: <b>[Kr] 4d¹⁰ 5s² 5p⁶</b>','(c) <b>Sr:</b> Full: 1s² 2s² 2p⁶ 3s² 3p⁶ 3d¹⁰ 4s² 4p⁶ 5s² | Abbreviated: <b>[Kr] 5s²</b>','(d) Sr loses both 5s electrons → charge = <b>2+</b>, configuration = <b>[Kr]</b> (isoelectronic with krypton)'],final:'Sr²⁺ with configuration [Kr]'},
+{label:'Problem 8.2 — The Anomalies: Cr and Cu',badge:'⭐ Common Confusion',star:true,q:'(a) Predict the configurations of Cr (Z=24) and Cu (Z=29) using normal Aufbau rules. (b) Write their <b>actual</b> configurations. (c) Explain why these anomalies occur — and how you can recognize an anomaly on an exam.',h:'Count electrons for Cr: you\'d normally get 3d⁴ 4s². But the actual config is different! Think about the special stability of exactly half-filled (d⁵) and fully filled (d¹⁰) subshells.',steps:['(a) <b>Predicted (wrong):</b> Cr = [Ar] 3d⁴ 4s² | Cu = [Ar] 3d⁹ 4s²','(b) <b>Actual:</b> Cr = <b>[Ar] 3d⁵ 4s¹</b> | Cu = <b>[Ar] 3d¹⁰ 4s¹</b>','(c) <b>Why?</b> The 4s and 3d energies are close. Electron interactions favor these lower-total-energy configurations, often summarized as extra stability of half-filled d⁵ and fully filled d¹⁰ subshells.','<b>How to spot anomalies:</b> Being one electron away from a half-filled or fully filled d subshell is a useful prompt to check, not a universal rule. For Chem 1X, memorize Cr and Cu!'],final:'Cr: [Ar] 3d⁵ 4s¹ | Cu: [Ar] 3d¹⁰ 4s¹',note:'Other anomalies (for reference): Mo ([Kr] 4d⁵ 5s¹), Ag ([Kr] 4d¹⁰ 5s¹)'}]},
+{id:'s9',num:'9',title:'de Broglie Wavelength',color:'#558b2f',formula:'λ = h / (m · v)',problems:[
+{label:'Problem 9.1 — Baseball vs. Electron',badge:'Calculation',q:'(a) A 0.145 kg baseball moves at 90.0 mph (1 mph = 0.447 m/s). Calculate its de Broglie wavelength in meters. (b) An electron travels at 2.00 × 10<sup>6</sup> m/s. Calculate its de Broglie wavelength in nm. What does the comparison tell us?<br>(h = 6.626 × 10<sup>−34</sup> J·s, m<sub>e</sub> = 9.109 × 10<sup>−31</sup> kg)',f:'λ = h / (m · v)',h:'Convert 90.0 mph to m/s first. For (b), keep units consistent (kg, m/s) and the answer will be in meters — then convert to nm (1 m = 10⁹ nm).',steps:['(a) v = 90.0 × 0.447 = 40.2 m/s → λ = 6.626×10<sup>−34</sup> / (0.145 × 40.2) = 6.626×10<sup>−34</sup> / 5.83 = <b>1.14 × 10<sup>−34</sup> m</b>','Far too small to observe — baseballs do not have measurable wave behavior in this setting!','(b) λ = 6.626×10<sup>−34</sup> / (9.109×10<sup>−31</sup> × 2.00×10<sup>6</sup>) = 6.626×10<sup>−34</sup> / 1.822×10<sup>−24</sup> = 3.64×10<sup>−10</sup> m = <b>0.364 nm</b>','0.364 nm is comparable to X-ray wavelengths — electrons really can diffract off crystal lattices!'],final:'Baseball: ~10⁻³⁴ m | Electron: 0.364 nm (X-ray scale)'},
+{label:'Problem 9.2 — Find Neutron Speed',badge:'Reverse Calculation',q:'Calculate the speed (in m/s) of a neutron (m = 1.67 × 10<sup>−27</sup> kg) that has a de Broglie wavelength of <b>1.50 Å</b> (angstroms). (1 Å = 1×10<sup>−10</sup> m)',h:'Rearrange the de Broglie equation to solve for speed: v = h / (m·λ). Remember to convert Å to meters first.',steps:['λ = 1.50 Å = 1.50 × 10<sup>−10</sup> m','v = h / (m·λ) = 6.626×10<sup>−34</sup> / (1.67×10<sup>−27</sup> × 1.50×10<sup>−10</sup>)','= 6.626×10<sup>−34</sup> / 2.505×10<sup>−37</sup> = <b>2.64 × 10³ m/s</b>'],final:'v ≈ 2.64 × 10³ m/s (thermal-neutron range)'}]},
+{id:'s10',num:'10',title:'Photon Energy &amp; Wavelength Conversions',color:'#d84315',formula:'E = hν = hc/λ | E<sub>mol</sub> = Nₐ·E<sub>photon</sub>',problems:[
+{label:'Problem 10.1 — Four-Way Conversion Practice',badge:'Multi-part',q:'(a) Find the wavelength (in nm) of light with a molar energy of <b>2.00 kJ/mol</b>.<br>(b) Find the frequency (in Hz) of infrared light with a molar energy of <b>45.0 kJ/mol</b>.<br>(c) A photon has wavelength <b>365 nm</b>. Find its energy in J.<br>(d) Convert your answer in (c) to kJ/mol.',f:'E<sub>per photon</sub> = E<sub>mol</sub> / N<sub>A</sub> | λ = hc/E | ν = c/λ | N<sub>A</sub> = 6.022×10²³ mol⁻¹',h:'For (a) and (b): first convert kJ/mol to J/mol, then divide by N<sub>A</sub> to get J per photon. For (d): multiply J/photon by N<sub>A</sub>, then divide by 1000 to get kJ/mol.',steps:['(a) E/photon = 2000 J/mol ÷ 6.022×10²³ = 3.321×10<sup>−21</sup> J → λ = 1.988×10<sup>−25</sup>/3.321×10<sup>−21</sup> = 5.99×10<sup>−5</sup> m = <b>59,900 nm</b> (far infrared)','(b) E/photon = 45,000 J/mol ÷ 6.022×10²³ = 7.474×10<sup>−20</sup> J → ν = E/h = 7.474×10<sup>−20</sup>/6.626×10<sup>−34</sup> = <b>1.13 × 10<sup>14</sup> Hz</b> (infrared ✓)','(c) E = hc/λ = (6.626×10<sup>−34</sup> × 3.00×10<sup>8</sup>) / (365×10<sup>−9</sup>) = <b>5.45 × 10<sup>−19</sup> J</b>','(d) E<sub>mol</sub> = 5.45×10<sup>−19</sup> × 6.022×10²³ = 3.28×10<sup>5</sup> J/mol = <b>328 kJ/mol</b>'],final:'(a) 59,900 nm | (b) 1.13×10¹⁴ Hz | (c) 5.45×10⁻¹⁹ J | (d) 328 kJ/mol'},
+{label:'Problem 10.2 — He⁺ and Li²⁺ Ion Energy Levels',badge:'Hydrogen-like Ions',q:'(a) Calculate the energy of He⁺ (Z=2) at n=4, in eV and in Joules. (b) A Li²⁺ ion (Z=3) absorbs a photon of frequency 6.66 × 10<sup>14</sup> Hz. If the final state has energy −7.85 × 10<sup>−19</sup> J, what is the energy of the initial state?<br>Use E<sub>n</sub> = −Z² × (13.598 eV) / n².',h:'For (b): when a photon is absorbed, the ion gains energy: E<sub>final</sub> = E<sub>initial</sub> + E<sub>photon</sub>. Rearrange to solve for E<sub>initial</sub> = E<sub>final</sub> − E<sub>photon</sub>.',steps:['(a) He⁺: Z=2, n=4 → E<sub>4</sub> = −(2²)(13.598)/4² = −(4 × 13.598)/16 = <b>−3.40 eV</b>','In Joules: −3.40 × 1.602×10<sup>−19</sup> = <b>−5.45 × 10<sup>−19</sup> J</b>','(b) E<sub>photon</sub> = hν = 6.626×10<sup>−34</sup> × 6.66×10<sup>14</sup> = 4.41 × 10<sup>−19</sup> J','E<sub>initial</sub> = E<sub>final</sub> − E<sub>photon</sub> = −7.85×10<sup>−19</sup> − 4.41×10<sup>−19</sup> = <b>−1.23 × 10<sup>−18</sup> J</b>'],final:'(a) −3.40 eV / −5.45×10⁻¹⁹ J | (b) E<sub>initial</sub> = −1.23 × 10⁻¹⁸ J',note:'The arithmetic in (b) follows energy conservation, but the supplied energies do not correspond to integer-n bound levels of Li²⁺ in the stated hydrogen-like model.'}]},
+{id:'s11',num:'11',title:'Stoichiometry &amp; Mole Conversions',color:'#00838f',formula:'mol = g/M | N = mol × Nₐ',problems:[
+{label:'Problem 11.1 — The Mole Map',badge:'Fundamental',q:'(a) How many formula units are in <b>58.44 g</b> of NaCl? (M = 58.44 g/mol)<br>(b) What is the mass of <b>3.01 × 10²³ atoms</b> of carbon? (M<sub>C</sub> = 12.01 g/mol)<br>(c) How many moles is <b>2.50 g</b> of water? (M<sub>H₂O</sub> = 18.02 g/mol)',f:'grams → moles: divide by M (g/mol) | moles → particles: multiply by 6.022×10²³',h:'Think of the mole map: Grams ÷ Molar Mass = Moles. Moles × Avogadro\'s Number = Particles. These two conversions are all you need!',steps:['(a) mol NaCl = 58.44 / 58.44 = 1.000 mol → units = 1.000 × 6.022×10²³ = <b>6.022 × 10²³ formula units</b>','(b) mol C = 3.01×10²³ / 6.022×10²³ = 0.4999 mol → mass = 0.500 × 12.01 = <b>6.01 g</b>','(c) mol H₂O = 2.50 / 18.02 = <b>0.139 mol</b>'],final:'(a) 6.022×10²³ units | (b) 6.01 g | (c) 0.139 mol'},
+{label:'Problem 11.2 — Energy Per Mole of Photons',badge:'Connecting Stoich to Quantum',q:'A chemical bond absorbs near-infrared light at <b>800 nm</b>. (a) What is the energy per photon in J? (b) What is this energy per <i>mole</i> of photons in kJ/mol?',h:'Find E per photon using E = hc/λ. Then multiply by N<sub>A</sub> = 6.022×10²³ to get J/mol, then divide by 1000 to get kJ/mol.',steps:['λ = 800 nm = 8.00 × 10<sup>−7</sup> m','E<sub>photon</sub> = hc/λ = (6.626×10<sup>−34</sup> × 3.00×10<sup>8</sup>) / 8.00×10<sup>−7</sup> = <b>2.485 × 10<sup>−19</sup> J</b>','E<sub>mol</sub> = 2.485×10<sup>−19</sup> × 6.022×10²³ = 1.496×10<sup>5</sup> J/mol = <b>149.6 kJ/mol ≈ 150 kJ/mol</b>'],final:'E<sub>photon</sub> ≈ 2.49 × 10⁻¹⁹ J | E<sub>mol</sub> ≈ 150 kJ/mol'}]},
+{id:'s12',num:'12',title:'Coulomb\'s Law &amp; Potential Energy',color:'#6d4c41',formula:'PE = k·q₁·q₂/r (more negative = lower = more stable)',problems:[
+{label:'Problem 12.1 — Rank the Ion Pairs',badge:'Conceptual',q:'Rank the following ion pairs from <b>lowest to highest</b> potential energy (most stable → least stable):',table:'<tr><th>Pair</th><th>Charges</th><th>Distance</th></tr><tr><td>A</td><td>−1 and +3</td><td>100 pm</td></tr><tr><td>B</td><td>−2 and +2</td><td>120 pm</td></tr><tr><td>C</td><td>−1 and +2</td><td>150 pm</td></tr><tr><td>D</td><td>−1 and +1</td><td>200 pm</td></tr>',h:'PE ∝ (q₁ × q₂) / r. Calculate a relative value for each pair — most negative value = lowest PE = most stable. You don\'t need to use actual constants; just compare the ratios!',steps:['Relative PE ∝ (q₁ × q₂) / r:','A: (−1)(+3) / 100 = −3/100 = <b>−0.0300</b>','B: (−2)(+2) / 120 = −4/120 = <b>−0.0333</b> ← most negative','C: (−1)(+2) / 150 = −2/150 = <b>−0.0133</b>','D: (−1)(+1) / 200 = −1/200 = <b>−0.0050</b>','Order lowest → highest PE: <b>B &lt; A &lt; C &lt; D</b>'],final:'Lowest → Highest PE: B &lt; A &lt; C &lt; D (B is most stable)',note:'💡 Higher charge magnitude and shorter distance both lower PE for opposite charges. Pair B wins because of its larger charge product, even though its distance is larger than A\'s.'}]},
+{id:'s13',num:'🎁',title:'Bonus: Wave-Particle Duality &amp; Double-Slit',color:'#37474f',formula:'Which-path information suppresses interference',problems:[
+{label:'Problem B.1 — The Double-Slit Experiment',badge:'Multiple Choice',q:'Electrons pass through two slits under two conditions: <b>(1)</b> sent one at a time with no detector at the slits; <b>(2)</b> a detector records which slit each electron passes through. What pattern builds up on the screen?',after:'A) Interference pattern in both conditions<br>B) No interference in either condition<br>C) Interference in (1), but not in (2)<br>D) Two bright bands in (1), but interference in (2)',h:'Ask yourself: does measuring the electron\'s path change the interference? If you can distinguish which path it took, can the two paths still interfere?',steps:['<b>Condition (1) — No detector:</b> The electron\'s wavefunction includes amplitudes through both slits, which interfere. An interference pattern builds up — even when electrons are sent one at a time!','<b>Condition (2) — With detector:</b> Recording which slit the electron went through removes interference between the paths. The screen shows the sum of the single-slit distributions, often depicted as two broad bands.','The physical interaction that records path information changes the outcome; a conscious observer is not required.'],final:'Answer: C — Interference only when the path is unobserved',note:'This experiment has been done with single electrons, single photons, and even large molecules. Obtaining which-path information suppresses the interference pattern.'}]},
+{id:'midterm2-practice',num:'14',title:'Additional Midterm 2 Practice',color:'#00695c',intro:'These questions address additional themes in composition, bonding and molecular structure. Try each question before opening its hint and worked answer.',problems:[
+{label:'M2.1 — Waters of hydration',q:'A 246.9 g sample of CuSO₄·xH₂O is heated until 157.83 g of anhydrous CuSO₄ remains. Determine x. Use molar masses 159.61 g/mol for CuSO₄ and 18.015 g/mol for H₂O.',h:'Find the mass of water lost. Convert water and CuSO₄ to moles and compare their ratio.',a:'<p>Water lost = 89.07 g = 4.944 mol H₂O. CuSO₄ = 157.83/159.61 = 0.9889 mol. Ratio = 4.944/0.9889 ≈ 5.00. Therefore <b>x = 5</b>.</p>'},
+{label:'M2.2 — Combustion products',q:'What masses of CO₂ and H₂O form when 12.0 g of citric acid, C₆H₈O₇, burns completely? Use 192.12 g/mol for citric acid.',h:'One mole of citric acid gives six moles of CO₂ and four moles of H₂O.',a:'<p>12.0/192.12 = 0.06246 mol citric acid. CO₂: 6 × 0.06246 × 44.01 = <b>16.5 g</b>. H₂O: 4 × 0.06246 × 18.015 = <b>4.50 g</b>.</p>'},
+{label:'M2.3 — Combustion analysis and two samples',q:'A 1.94 g sample containing C, H, N and O produces 3.52 g CO₂ and 0.901 g H₂O. A separate 2.50 g sample contains 0.722 g N. Its molar mass is 194 g/mol. Determine the empirical and molecular formulas.',h:'Use the second sample to find the nitrogen mass fraction. Obtain carbon from CO₂, hydrogen from H₂O, and oxygen by mass difference.',a:'<p>C = 3.52/44.01 ≈ 0.0800 mol; H = 2(0.901/18.015) ≈ 0.100 mol. N mass in the first sample = 1.94(0.722/2.50) = 0.560 g, or 0.0400 mol N. Subtract the masses of C, H and N from 1.94 g to get about 0.318 g O, or 0.0199 mol. The mole ratio is approximately 4:5:2:1, giving <b>C₄H₅N₂O</b>. Its empirical formula mass is about 97 g/mol; 194/97 = 2, so the molecular formula is <b>C₈H₁₀N₄O₂</b>.</p>'},
+{label:'M2.4 — Dilution',q:'What volume of 16.0 M stock solution is required to make 500. mL of 0.176 M solution?',h:'Use M₁V₁ = M₂V₂.',a:'<p>V₁ = (0.176)(500.)/16.0 = <b>5.50 mL</b>. Dilute that volume to a final volume of 500. mL.</p>'},
+{label:'M2.5 — Ionic names and formulas',q:'Write formulas for iron(II) oxide, iron(III) oxide, ammonium sulfate and lithium sulfide. Why must the iron charge be specified?',h:'Oxide and sulfide are 2−; ammonium is NH₄⁺ and sulfate is SO₄²⁻.',a:'<p><b>FeO, Fe₂O₃, (NH₄)₂SO₄, Li₂S.</b> Iron commonly forms more than one cation, so its Roman numeral identifies its charge and distinguishes compounds.</p>'},
+{label:'M2.6 — Lattice energy',q:'Compare the expected lattice-energy magnitudes of NaI, CsI, and MgI₂. Which is largest and why?',h:'Consider the ionic charge product and the distance between ions.',a:'<p><b>MgI₂</b> is expected to have the largest magnitude: Mg²⁺ has greater charge and a smaller radius than the +1 cations. NaI generally has a larger magnitude than CsI because Na⁺ is smaller. MgI₂, not MgI, is the charge-balanced formula.</p>'},
+{label:'M2.7 — Transition-metal ions',q:'Write ground-state noble-gas configurations for Mo⁺ and Cu⁺. Which is diamagnetic?',h:'Begin with the actual neutral-atom configurations and remove the outer s electron first.',a:'<p>Mo: [Kr] 4d⁵ 5s¹ → <b>Mo⁺: [Kr] 4d⁵</b>. Cu: [Ar] 3d¹⁰ 4s¹ → <b>Cu⁺: [Ar] 3d¹⁰</b>. Cu⁺ is diamagnetic because all its electrons are paired.</p>'},
+{label:'M2.8 — Lewis structures and local geometry',q:'Draw Lewis structures for COCl₂ and N₂F₄. State the molecular geometry around the carbon and around each nitrogen, respectively.',h:'Try Cl–C(=O)–Cl and F₂N–NF₂. Include lone pairs.',a:'<p>COCl₂: Cl–C(=O)–Cl; O has two lone pairs and each Cl has three. Carbon has three bonding domains: <b>trigonal planar</b>. N₂F₄: F₂N–NF₂; each N has one lone pair and three single bonds: <b>trigonal pyramidal</b> at each nitrogen.</p>'},
+{label:'M2.9 — Odd-electron molecules',q:'Draw one reasonable Lewis structure for NO₂. Why can’t all atoms have ordinary octets? Identify formal charges.',h:'Count the total valence electrons.',a:'<p>There are <b>17 valence electrons</b>, so NO₂ is a radical. In one resonance form O=N–O, N has one unpaired electron and formal charge +1; the singly bonded O has −1 and the double-bonded O has 0. The equivalent second form exchanges the two oxygens.</p>'},
+{label:'M2.10 — Resonance and formal charge',q:'Draw a low-formal-charge Lewis structure for IO₃⁻. How many equivalent resonance forms are there, and what is the molecular shape?',h:'Try two I=O bonds, one I–O bond and a lone pair on iodine.',a:'<p>One common representation has two I=O bonds, one I–O⁻ bond and one lone pair on I. The singly bonded O has formal charge −1; the other atoms have zero formal charge. There are <b>three equivalent forms</b>. The geometry is <b>trigonal pyramidal</b>.</p>'},
+{label:'M2.11 — Shape and angles',q:'Predict the shapes and approximate bond angles of IF₂⁻ and AsF₄⁻. Which has a smaller bond angle, H₂O or H₃O⁺?',h:'Both halide ions have five electron domains around the central atom.',a:'<p>IF₂⁻ is AX₂E₃, <b>linear, 180°</b>. AsF₄⁻ is AX₄E, <b>seesaw</b>, with angles distorted from 90°, 120° and 180°. H₂O is smaller: about <b>104.5°</b> versus roughly 113° for H₃O⁺.</p>'},
+{label:'M2.12 — Polarity',q:'Which molecule in each pair has the larger dipole moment: CO₂ or OCS; BF₃ or H₂O; acetone or PCl₅? Explain.',h:'Consider geometry and whether bond dipoles cancel.',a:'<p><b>OCS, H₂O and acetone</b>, respectively. Symmetry cancels the bond dipoles of linear CO₂, trigonal-planar BF₃ and trigonal-bipyramidal PCl₅. OCS has unlike ends; water is bent; acetone has a substantial carbonyl dipole.</p>'},
+{label:'M2.13 — Hybridization and rotation',q:'Identify the hybridization of each carbon in ethene, C₂H₄, and explain why cis-2-butene cannot freely rotate about its C=C bond.',h:'Count electron domains and consider the sideways overlap of p orbitals.',a:'<p>Each ethene carbon has three electron domains and is <b>sp² hybridized</b>. A C=C consists of a σ bond and a π bond. Rotation disrupts the p-orbital overlap forming the π bond and requires substantial energy.</p>'},
+{label:'M2.14 — Bonding and antibonding orbitals',q:'Compare σ1s and σ*1s molecular orbitals in H₂ in terms of overlap, electron density between nuclei, energy, and effects on bond order.',h:'Consider constructive versus destructive combinations of 1s orbitals.',a:'<p>σ1s is <b>bonding</b>: constructive overlap increases electron density between nuclei and lowers energy. σ*1s is <b>antibonding</b>: destructive overlap creates a node between nuclei and raises energy. Occupying bonding orbitals increases bond order; occupying antibonding orbitals decreases it.</p>'},
+{label:'M2.15 — O₂ molecular orbitals',q:'Determine O₂’s bond order and magnetic behavior using valence MO theory. Is the bond in O₂⁻ expected to be longer or shorter?',h:'O₂ has 12 valence electrons. The last two occupy separate degenerate π* orbitals.',a:'<p>Valence occupancy: σ2s² σ*2s² σ2p² π2p⁴ π*2p². Bond order = (8 bonding − 4 antibonding)/2 = <b>2</b>. Two unpaired π* electrons make O₂ <b>paramagnetic</b>. O₂⁻ adds an antibonding electron, giving bond order 1.5 and a generally <b>longer</b> bond.</p>'},
+{label:'M2.16 — Three-center molecular orbitals',q:'In a symmetric linear three-orbital model, rank A = (+, −, +), B = (+, +, +), and C = (+, 0, −) by increasing energy. Which is nonbonding? Signs denote orbital phase, not charge.',h:'Compare reinforcing and opposing neighboring phases; C has zero amplitude at the center.',a:'<p><b>B &lt; C &lt; A.</b> B is bonding, C is nonbonding in this model, and A is antibonding.</p>'}]}];
+// Continue the topic list with each remaining problem as its own section.
+const later=sections.pop();
+later.problems.forEach((p,i)=>{const title=p.label.replace(/^M2\.\d+\s*—\s*/, '');sections.push({id:'s'+(14+i),num:String(14+i),title:title,color:'#00695c',problems:[p]});});
+sections[12].num='13';
+let problemNumber=0;
+sections.forEach(s=>s.problems.forEach(p=>{problemNumber++;p.label=p.label.replace(/^(?:Problem\s+)?(?:\d+\.\d+|B\.\d+|M2\.\d+)\s*—\s*/, 'Problem '+problemNumber+' — ');if(p.h)p.h=p.h.replace('Problem 3.1','Problem 5');}));
+function renderProblem(p,i,s){const id=s+'-p'+(i+1);return '<article class="prob" aria-labelledby="'+id+'"><h3 class="ptitle" id="'+id+'">'+p.label+(p.badge?' <span class="pbadge'+(p.star?' star':'')+'">'+p.badge+'</span>':'')+'</h3><p>'+p.q+'</p>'+(p.table?'<div class="table-wrap"><table>'+p.table+'</table></div>':'')+(p.after?'<p>'+p.after+'</p>':'')+(p.f?'<div class="fbox">'+p.f+'</div>':'')+(p.h?'<details class="hint"><summary>💡 Hint</summary><p>'+p.h+'</p></details>':'')+'<details class="answer"><summary>✅ Worked answer</summary><div class="solution">'+(p.steps?p.steps.map(t=>'<div class="step">'+t+'</div>').join(''):'')+(p.a||'')+(p.final?'<div class="final">'+p.final+'</div>':'')+(p.note?'<div class="note">'+p.note+'</div>':'')+'</div></details></article>'}
+document.getElementById('contents').innerHTML=sections.map(s=>'<li><a href="#'+s.id+'">'+s.title+'</a></li>').join('');
+document.getElementById('problems').innerHTML=sections.map(s=>'<section class="section" id="'+s.id+'" style="--color:'+s.color+'" aria-labelledby="'+s.id+'-heading"><div class="sh"><div class="num">'+s.num+'</div><h2 id="'+s.id+'-heading">'+s.title+'</h2>'+(s.formula?'<div class="fref">'+s.formula+'</div>':'')+'</div>'+(s.intro?'<p class="intro">'+s.intro+'</p>':'')+s.problems.map((p,i)=>renderProblem(p,i,s.id)).join('')+'</section>').join('');
+function toggleAll(expand){document.querySelectorAll('details.answer').forEach(d=>d.open=expand)}
+document.getElementById('expand').addEventListener('click',()=>toggleAll(true));
+document.getElementById('collapse').addEventListener('click',()=>toggleAll(false));
+document.getElementById('download').addEventListener('click',()=>{const clone=document.documentElement.cloneNode(true);clone.querySelectorAll('details').forEach(d=>d.removeAttribute('open'));const blob=new Blob(['<!DOCTYPE html>\n'+clone.outerHTML],{type:'text/html;charset=utf-8'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='chem-1x-practice-problems.html';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),5000)});
+</script></body></html>
